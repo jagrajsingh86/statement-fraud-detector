@@ -1,9 +1,10 @@
 FROM python:3.11-slim
 
-# System libs needed by PyMuPDF, opencv-python-headless, and pyzbar
+# System libs needed by pyzbar and opencv-python-headless.
+# We intentionally do NOT install libgl1 — opencv-python-headless skips libGL,
+# which avoids pulling in ~100MB of mesa/libdrm/libllvm drivers.
 RUN apt-get update && apt-get install -y --no-install-recommends \
       libzbar0 \
-      libgl1 \
       libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
