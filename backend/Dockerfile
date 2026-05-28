@@ -10,11 +10,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # Install Python deps first for layer caching
-COPY backend/requirements.txt ./requirements.txt
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy backend source only
-COPY backend/ ./
+# Copy backend source
+COPY . .
 
 # Persistent volume mount target on Railway
 ENV DATA_DIR=/data
